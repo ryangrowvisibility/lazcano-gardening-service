@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: oklch(97.5% 0.015 120);
+  --ink: oklch(18% 0.02 140);
+  --moss: oklch(42% 0.09 150);
+  --leaf: oklch(62% 0.15 140);
+  --soil: oklch(38% 0.06 60);
+  --sun: oklch(78% 0.14 85);
+  --poppy: oklch(62% 0.19 35);
+  --rule: oklch(18% 0.02 140 / 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-moss: var(--moss);
+  --color-leaf: var(--leaf);
+  --color-soil: var(--soil);
+  --color-sun: var(--sun);
+  --color-poppy: var(--poppy);
+  --font-display: var(--font-fraun);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper) !important;
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper) !important;
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-feature-settings: "ss01", "ss02";
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.hairline {
+  border-color: var(--rule);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.marker {
+  background-image: linear-gradient(transparent 62%, oklch(78% 0.14 85 / 0.45) 62%, oklch(78% 0.14 85 / 0.45) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  padding: 0 0.1em;
+}
+
+.grow-stripe {
+  background-image: repeating-linear-gradient(
+    135deg,
+    oklch(62% 0.15 140 / 0.08) 0px,
+    oklch(62% 0.15 140 / 0.08) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+}
+
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 4px; z-index: 9999; }
+.skip-link:focus { left: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-rise {
+  animation: fade-rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
